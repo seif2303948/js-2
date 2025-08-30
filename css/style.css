@@ -1,0 +1,62 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --mainColor: #ba944d;
+}
+body{
+    background:linear-gradient(to right, #243b55, #141e30);
+}
+.logo{
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+.class-form{
+    background: linear-gradient(to right, #eaeaea, #dbdbdb, #f2f2f2, #ada996);
+    max-width:480px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin: auto;
+}
+.class-form h3{
+    color: var(--mainColor);
+    margin-bottom: 20px;
+}
+.class-form input{
+    margin-bottom: 25px;
+}
+.class-form .text-danger{
+    margin-bottom: 20px;
+    display: none;
+}
+.class-form .text-danger span{
+    margin-left: 10px;
+}
+.class-form .text-danger.show{
+    display: block;
+}
+.searsh-div{
+    margin: auto;
+    width: 260px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+.table{
+    width: 1500px;
+    margin: auto;
+    margin-bottom: 50px;
+}
+tbody .no-student{
+    background-color: rgb(241, 174, 181);
+    display: none;
+}
+tbody .no-student.show{
+    display: table-cell;
+}
+.table button span{
+    color: #fff;
+}

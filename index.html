@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/response.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="imges/logo-be01d065.png" alt="">
+        </div>
+        <div class="class-form">
+            <h3>Students System</h3>
+            <form data-type="add">
+                <div class="input-group flex-nowrap">
+                    <input type="text" id="firstName" name="firstName"  class="form-control" aria-label="Username" aria-describedby="addon-wrapping" data-flag="false" placeholder="First Name">
+                </div>
+                <div class="text-danger text-start alert alert-danger"><span>this feild is requierd</span></div>
+                <div class="input-group flex-nowrap">
+                    <input type="text" id="lastName" class="form-control" aria-label="Username" aria-describedby="addon-wrapping" name="lastName" data-flag="false" placeholder="Last Name">
+                </div>
+                <div class="text-danger text-start alert alert-danger"><span>this feild is requierd</span></div>
+                <div class="input-group flex-nowrap">
+                    <input type="text" id="email" class="form-control" aria-label="Username" aria-describedby="addon-wrapping" name="email" data-flag="false" placeholder="Email">
+                </div>
+                <div class="text-danger text-start alert alert-danger"><span>this feild is requierd</span></div>
+                <div class="input-group flex-nowrap">
+                    <input type="text" id="age" class="form-control" aria-label="Username" aria-describedby="addon-wrapping" name="age" data-flag="false" placeholder="Age">
+                </div>
+                <div class="text-danger text-start alert alert-danger"><span>this feild is requierd</span></div>
+                <div class="input-group flex-nowrap">
+                    <input type="text" id="phone" class="form-control" aria-label="Username" aria-describedby="addon-wrapping" name="phone" data-flag="false" placeholder="Phone">
+                </div>
+                <div class="text-danger text-start alert alert-danger"><span>this feild is requierd</span></div>
+                <button type="submit" class="btn btn-success w-100">Add</button>
+            </form>
+        </div>
+    </div>
+    <div class="searsh-div">
+        <input type="text" id="searsh" class="form-control" aria-label="Username" aria-describedby="addon-wrapping" placeholder="searsh..." name="searsh">
+    </div>
+
+    <div class="table-container overflow-x-auto">
+        <table class="table rounded-3 overflow-hidden">
+  <thead class="table-dark">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">First Name</th>
+      <th scope="col">Last Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Age</th>
+      <th scope="col">Phone</th>
+      <th scope="col">Options</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td colspan="7" class="text-center fs-1 no-student alert">
+      <h1>No Students</h1>
+    </td>
+  </tr>
+</tbody>
+</table>
+    </div>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/global.js"></script>
+    <script src="js/master.js"></script>
+</body>
+</html>
