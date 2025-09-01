@@ -7,6 +7,7 @@ let formEle = document.querySelector(`form`),
     finalFlag = false,
     students = JSON.parse(localStorage.getItem("students")) || [],
     editBtn = formEle.querySelector("button"),
+    editedStudentId,
     id = parseInt(localStorage.getItem("id")) || 0;
 
 if(!localStorage.getItem(`students`)){
@@ -46,7 +47,6 @@ formInputs.forEach(function(formInput,index){
 });
 
 submitBtn.addEventListener(`click`, function (e) {
-    debugger;
     e.preventDefault();
     //final check on the inputs.
     for(let flag of flags){
@@ -57,7 +57,6 @@ submitBtn.addEventListener(`click`, function (e) {
             break;
         }
     }
-
 
     if(finalFlag){
         if(formEle.dataset.type == `add`){
@@ -74,15 +73,49 @@ submitBtn.addEventListener(`click`, function (e) {
             formEle.reset();//reset after submiting the info.
             finalFlag = false;
         }
-        if(formEle.dataset.type == `edit`){
-            console.log(`ok`);
-            editBtn.addEventListener(`click`,function(e){
-                
-                debugger;
-                console.log(editBtnFun());
-            })
-        }   
+          
     }
+    if(formEle.dataset.type == `edit`){
+        formInputs.forEach(function(formInput,index){
+                checkInput(formInput);
+                 if(formInput.getAttribute(`data-flag`) == `true`){
+                    flags[index] = true;
+                }else{
+                    flags[index] = false;
+                }
+            }
+        );
+        //final check on the inputs.
+        for(let flag of flags){
+            if(flag){
+                finalFlag= true;
+            }else{
+                finalFlag= false;
+                break;
+            }
+        }
+       if(finalFlag){
+            let editedTable = document.querySelector(`[data-id="${editedStudentId}"]`);//the edited table.
+           /*  let editedStudent = students.filter(function(student){ return student.id == editedStudentId });//the student info that is being edited. */
+            let editedStudent = newStudentInfo(editedStudentId);
+            showEditedStudent(editedTable,editedStudent);
+            students.forEach(function (student,index) {
+                if(editedStudent.id == student.id){
+                    students[index] = editedStudent;
+                    console.log(student);
+                    console.log(students);
+                    return;
+                }
+            })
+            updateLocalStorage();
+            formEle.reset();//reset after submiting the info.
+            endOfEdit();//return the form into its normal state.
+        }
+        
+        
+        
+    }  
+     
     else{
         return 0;//prevent regestiring the output in case it isn't valid.
     }

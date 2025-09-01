@@ -104,16 +104,31 @@ function newStudentInfo(id){
 function showStudent(newStuden){
 
     newTable.innerHTML+=`
-        <tr class="table-light">
+        <tr class="table-light" data-id ="${newStuden.id}">
             <th scope="row">${newStuden.id}</th>
             <td>${newStuden.firstName}</td>
             <td>${newStuden.lastName}</td>
             <td>${newStuden.email}</td>
             <td>${newStuden.age}</td>
             <td>${newStuden.phone}</td>
-            <td><button type="button" class="btn btn-info" onclick = "editBtnFun(${newStuden.id})"><span>Edit</span></button> <button type="button" class="btn btn-danger" onclick = "deleteBtn(${newStuden.id},this)">Danger</button></td>
+            <td><button type="button" class="btn btn-info" onclick = "editBtnFun(${newStuden.id})"><span>Edit</span></button> <button type="button" class="btn btn-danger" onclick = "deleteBtn(${newStuden.id},this)">Delete</button></td>
         </tr>
     `
+}
+
+function showEditedStudent(currentEditedTable,theEditedInfo){
+    currentEditedTable.innerHTML =``;
+    currentEditedTable.innerHTML = `
+    <tr class="table-light" data-id ="${theEditedInfo.id}">
+            <th scope="row">${theEditedInfo.id}</th>
+            <td>${theEditedInfo.firstName}</td>
+            <td>${theEditedInfo.lastName}</td>
+            <td>${theEditedInfo.email}</td>
+            <td>${theEditedInfo.age}</td>
+            <td>${theEditedInfo.phone}</td>
+            <td><button type="button" class="btn btn-info" onclick = "editBtnFun(${theEditedInfo.id})"><span>Edit</span></button> <button type="button" class="btn btn-danger" onclick = "deleteBtn(${theEditedInfo.id},this)">Delete</button></td>
+        </tr>
+    `;
 }
 
 
@@ -126,15 +141,19 @@ function deleteBtn(studentId,that){
 function editBtnFun (studentId){
     formEle.dataset.type = `edit`;
     editBtn.classList.replace(`btn-success`,`btn-info`);
-    editBtn.textContent = `edit`;
+    editBtn.textContent = `Edit`;
     formEle.setAttribute(`data-student-id`, studentId);
     let student = students.filter((student)=>{return student.id == studentId})[0];
     formInputs.forEach(function(formInput){
         formInput.value = student[formInput.name];
     });
-    return studentId;
+    editedStudentId = studentId;
 }
-
+function endOfEdit(){
+    formEle.dataset.type = `add`;
+    editBtn.classList.replace(`btn-info`,`btn-success`);
+    editBtn.textContent = `Add`;
+}
 //update the id and students info in the local storage.
 function updateLocalStorage(){
     localStorage.setItem("id", id.toString());//store the id in the local storage.
